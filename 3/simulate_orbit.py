@@ -47,7 +47,7 @@ def get_tle_elements(satellite):
 
 
 def get_elements(position, velocity):
-    """Осцулирующие элементы по положению и скорости спутника."""
+    """Оскулирующие элементы по положению и скорости спутника."""
     r = np.array(position)
     v = np.array(velocity)
     r_length = np.linalg.norm(r)
@@ -124,7 +124,7 @@ def main():
     fig.savefig(RESULTS_FOLDER / "radius_speed.png", dpi=160)
     plt.close(fig)
 
-    # Изменение осцулирующих элементов орбиты.
+    # Изменение оскулирующих элементов орбиты.
     titles = ["a, км", "e", "i, град", "r$\Omega$, град", r"$\omega$, град"]
     fig, axes = plt.subplots(5, 1, sharex=True, figsize=(9, 10))
     for column, axis, title in zip(range(5), axes, titles):
@@ -144,7 +144,7 @@ def main():
     print("Средние элементы TLE:")
     print(f"a = {a:.3f} км, e = {e:.7f}, i = {inclination:.4f} град")
     print(f"Omega = {raan:.4f} град, omega = {argument_of_perigee:.4f} град")
-    print("Начальные осциллирующие элементы:")
+    print("Начальные оскулирующие элементы:")
     for title, value in zip(titles, orbit_elements[0]):
         print(f"  {title}: {value:.6f}")
     print(f"Расстояние: {radius.min():.3f}–{radius.max():.3f} км")

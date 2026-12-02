@@ -9,7 +9,7 @@
         "-nw",
         "-f",
         "${file}",
-        "-quit"
+        // "-quit"
       ],
       "options": {
         "cwd": "${fileDirname}",
