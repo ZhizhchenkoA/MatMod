@@ -229,6 +229,31 @@ def main():
     ax.grid(True, axis="x", alpha=.3)
     figures.append(("08_top_residuals", fig))
 
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5), constrained_layout=True)
+    distance = np.linalg.norm(dr, axis=1)
+    for ax, mask, title in [(axes[0], np.ones(len(dt), dtype=bool), "Все пары TLE"),
+                            (axes[1], valid, "Интервалы до двух суток")]:
+        x = dt[mask] / 3600
+        y = distance[mask]
+        correlation = np.corrcoef(x, y)[0, 1]
+        ax.scatter(x, y, alpha=.8, color="tab:blue")
+        if len(x) > 1 and np.ptp(x) > 0:
+            slope, intercept = np.polyfit(x, y, 1)
+            line_x = np.linspace(x.min(), x.max(), 100)
+            ax.plot(line_x, slope * line_x + intercept, color="tab:orange",
+                    label="Линейная аппроксимация")
+        ax.set_title(f"{title}\nПирсон r = {correlation:.3f}; N = {len(x)}")
+        ax.set_xlabel("Время между соседними TLE, ч")
+        ax.set_ylabel("Модуль расхождения положения, км")
+        ax.grid(True, alpha=.3)
+        ax.legend()
+    fig.suptitle("Корреляция расхождения с интервалом прогноза")
+    figures.append(("09_correlation", fig))
+    print("Корреляция Пирсона |Δr| и интервала, все пары: %.3f" %
+          np.corrcoef(dt, distance)[0, 1])
+    print("Корреляция Пирсона |Δr| и интервала до двух суток: %.3f" %
+          np.corrcoef(dt[valid], distance[valid])[0, 1])
+
     with PdfPages(output / 'graphs.pdf') as pdf:
         for name, figure in figures:
             pdf.savefig(figure, bbox_inches='tight')
